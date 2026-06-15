@@ -1,0 +1,10 @@
+﻿.local-data/
+logs/
+.env
+.env.local
+*.sqlite
+*.db
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/

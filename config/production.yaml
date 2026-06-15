@@ -1,0 +1,199 @@
+﻿# Bot 1 v3.1 Telegram-only tick configuration.
+# Secrets are read from .env.local / environment. Discord is intentionally unsupported.
+
+environment: development
+
+helius:
+  api_key_env: HELIUS_API_KEY
+  websocket_base_url: wss://mainnet.helius-rpc.com
+  http_base_url: https://mainnet.helius-rpc.com
+  max_reconnect_backoff_sec: 30
+
+telegram:
+  bot_token_env: TELEGRAM_BOT_TOKEN
+  chat_id_env: TELEGRAM_CHAT_ID
+  source_channel_ids: []
+  source_channel_usernames:
+    - solearlytrending
+  poll_interval_sec: 2
+  public_preview_posts_per_cycle: 5
+  ignore_existing_on_start: true
+  use_old_public_preview_bridge: true
+  use_old_broadcaster_bridge: true
+  old_repo_path: ../obsidian-oversight-transfer-20260607-124012
+  old_scraper_bridge_script: scripts/old_telegram_scrape.js
+  old_broadcaster_bridge_script: scripts/old_telegram_notify.js
+  old_bridge_timeout_sec: 20
+  seen_posts_path: .local-data/telegram_seen_posts.json
+  parse_mode: HTML
+  disable_web_page_preview: true
+
+storage:
+  sqlite_path: .local-data/bot1_v3_latest.sqlite
+  shared_equity_path: ../.local-data/shared_paper_equity.sqlite
+
+entry:
+  tier_s_min_probability: 0.85
+  tier_a_min_probability: 0.70
+  tier_b_min_probability: 0.55
+  tier_s_size_usd: 20.0
+  tier_a_size_usd: 8.0
+  tier_b_size_usd: 0.0
+  max_pending_candidates: 50
+  min_liquidity_usd: 2000.0
+  max_honeypot_score: 0.70
+  max_whale_concentration_pct: 50.0
+  tier_a_confirmation_seconds: 20
+  tier_a_min_consecutive_ticks: 3
+  entry_min_buy_sell_ratio: 1.10
+  entry_quality_min_ticks: 6
+  entry_sell_pressure_cooldown_ticks: 3
+  entry_max_tick_age_seconds: 8
+  entry_buy_pressure_override_enabled: true
+  entry_buy_pressure_override_min_score: 0.62
+  entry_buy_pressure_override_min_recent_ratio: 1.20
+  entry_buy_pressure_override_min_recent_buyers: 3
+  candidate_timeout_seconds: 120
+  anti_chase_enabled: true
+  anti_chase_min_ticks: 4
+  anti_chase_max_range_position_pct: 85.0
+  anti_chase_min_pullback_from_high_pct: 4.0
+  anti_chase_max_extension_from_low_pct: 75.0
+  anti_chase_max_rolling_return_pct: 80.0
+  anti_chase_max_price_impact_pct: 12.0
+  rescue_enabled: true
+  fast_rescue_entry_enabled: false
+  rescue_window_seconds: 480
+  rescue_min_probability: 0.70
+  rescue_min_probability_jump: 0.18
+  rescue_min_ticks: 6
+  rescue_min_buy_tx_count: 5
+  rescue_min_unique_buyers: 5
+  rescue_min_buy_sell_ratio: 1.75
+  rescue_max_whale_concentration_pct: 35.0
+  rescue_max_honeypot_score: 0.35
+  rescue_max_price_impact_pct: 10.0
+  strict_rescue_entry_enabled: true
+  strict_rescue_requires_tier_s: true
+  strict_rescue_max_attempts: 1
+  strict_rescue_size_multiplier: 1.00
+  strict_rescue_min_buy_pressure_score: 0.62
+  strict_rescue_min_recent_buy_sell_ratio: 1.20
+  strict_rescue_min_recent_unique_buyers: 3
+  strict_rescue_max_pullback_from_high_pct: 12.0
+  jupiter_entry_gate_enabled: true
+  jupiter_entry_max_round_trip_loss_pct: 0.02
+  jupiter_entry_max_price_impact_pct: 2.0
+  jupiter_entry_max_dex_premium_pct: 0.25
+  jupiter_entry_quote_check_interval_sec: 2.0
+  pending_entry_max_age_seconds: 20
+  pending_entry_revalidate_enabled: true
+  pending_entry_min_probability: 0.70
+  pending_entry_max_probability_drop: 0.05
+  pending_entry_min_buy_pressure_score: 0.55
+  pending_entry_min_recent_buy_sell_ratio: 1.05
+  pending_entry_min_recent_unique_buyers: 2
+  pending_entry_max_whale_concentration_pct: 45.0
+  pending_entry_max_honeypot_score: 0.45
+  pending_entry_max_price_impact_pct: 10.0
+  pending_entry_max_pullback_from_high_pct: 12.0
+  pending_entry_max_tick_age_seconds: 8
+  stop_loss_reentry_cooldown_minutes: 60
+
+confirmation_test_mode:
+  enabled: false
+  mode: CONFIRMATION_ONLY_NO_PAPER_ORDER
+  reason: BOT1_CONFIRMATION_TEST_MODE_NO_PAPER_ORDER
+  paper_order_suppressed: true
+
+exit:
+  stop_loss_pct: -0.05
+  stop_loss_min_hold_seconds: 4
+  stop_loss_severe_pct: -0.07
+  timeout_minutes: 10
+  soft_exit_probability: 0.40
+  soft_exit_min_pnl_pct: 0.30
+  paper_price_poll_interval_sec: 5
+  profit_grab_enabled: true
+  profit_grab_min_pnl_pct: 0.30
+  profit_grab_momentum_probability: 0.55
+  profit_grab_sell_volume_ratio: 1.10
+  moonshot_mode_enabled: true
+  moonshot_protect_trigger_pct: 0.20
+  moonshot_protect_sell_fraction: 0.15
+  moonshot_breakeven_buffer_pct: -0.05
+  moonshot_breakeven_lock_enabled: false
+  moonshot_runner_min_peak_pct: 0.75
+  moonshot_runner_trailing_drawdown_pct: 0.45
+  moonshot_big_runner_min_peak_pct: 2.00
+  moonshot_big_runner_trailing_drawdown_pct: 0.60
+  moonshot_min_current_pnl_pct: 0.10
+  moonshot_sell_pressure_exit_enabled: false
+  moonshot_momentum_exit_enabled: false
+  moonshot_protected_timeout_minutes: 60
+  jupiter_stop_loss_min_hold_guard_enabled: true
+  partial_take_profits:
+    - pnl_pct: 1.00
+      sell_fraction: 0.15
+    - pnl_pct: 2.50
+      sell_fraction: 0.20
+    - pnl_pct: 5.00
+      sell_fraction: 0.20
+
+order_flow:
+  monitoring_window_seconds: 30
+  whale_machine_velocity_per_sec: 30.0
+
+adaptive_entry:
+  enabled: true
+  forced_profile: SAFE
+  forced_profile_win_streak_loosen_enabled: false
+  max_profile: SAFE
+  refresh_interval_seconds: 60
+  lookback_trades: 10
+  safe_after_loss_streak: 2
+  loss_streak_entry_pause_enabled: true
+  loss_streak_entry_pause_after_losses: 2
+  loss_streak_entry_pause_minutes: 45
+  balanced_min_win_streak: 2
+  loose_min_win_streak: 4
+  balanced_min_trades: 4
+  balanced_min_win_rate_pct: 55.0
+  balanced_min_avg_pnl_pct: 0.50
+  loose_min_trades: 8
+  loose_min_win_rate_pct: 62.0
+  loose_min_avg_pnl_pct: 1.50
+  loose_min_profit_factor: 1.40
+  safe_jupiter_entry_max_round_trip_loss_pct: 0.02
+  balanced_jupiter_entry_max_round_trip_loss_pct: 0.025
+  loose_jupiter_entry_max_round_trip_loss_pct: 0.03
+  safe_pending_entry_max_age_seconds: 20
+  balanced_pending_entry_max_age_seconds: 25
+  loose_pending_entry_max_age_seconds: 30
+  safe_pending_entry_min_probability: 0.72
+  balanced_pending_entry_min_probability: 0.70
+  loose_pending_entry_min_probability: 0.68
+  safe_pending_entry_min_buy_pressure_score: 0.60
+  balanced_pending_entry_min_buy_pressure_score: 0.55
+  loose_pending_entry_min_buy_pressure_score: 0.52
+  safe_pending_entry_min_recent_buy_sell_ratio: 1.15
+  balanced_pending_entry_min_recent_buy_sell_ratio: 1.05
+  loose_pending_entry_min_recent_buy_sell_ratio: 1.00
+  safe_tier_a_min_probability: 0.72
+  balanced_tier_a_min_probability: 0.70
+  loose_tier_a_min_probability: 0.68
+  safe_tier_s_min_probability: 0.86
+  balanced_tier_s_min_probability: 0.85
+  loose_tier_s_min_probability: 0.84
+  safe_tier_a_size_usd: 0.0
+  safe_fast_rescue_entry_enabled: false
+  balanced_fast_rescue_entry_enabled: false
+  loose_fast_rescue_entry_enabled: false
+
+goplus:
+  app_key_env: GOPLUS_APP_KEY
+  app_secret_env: GOPLUS_APP_SECRET
+
+jupiter:
+  api_key_env: JUPITER_API_KEY
+
