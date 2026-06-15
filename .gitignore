@@ -1,5 +1,4 @@
-﻿.local-data/
-logs/
+﻿logs/
 .env
 .env.local
 *.sqlite
